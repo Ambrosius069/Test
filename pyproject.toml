@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifc-relocator"
+version = "1.0.0"
+description = "Relocate one IFC model to match the georeferencing (position + rotation) of another."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "ifcopenshell>=0.8.0",
+    "PySide6>=6.5.0",
+]
+
+[project.scripts]
+ifc-relocator-cli = "ifc_relocator.cli:main"
+
+[project.gui-scripts]
+ifc-relocator = "ifc_relocator.app:main"
+
+[tool.setuptools]
+packages = ["ifc_relocator"]
